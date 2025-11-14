@@ -1,20 +1,34 @@
 name = "nest-worker"
-main = "src/main.ts"
+main = "src/worker-simple.ts"
 compatibility_date = "2024-09-23"
 compatibility_flags = [ "nodejs_compat" ]
 
+# Node.js 兼容性设置
+
 # 添加环境变量（密钥形式）
-# wrangler secret put 
+# 运行以下命令设置敏感信息:
+# wrangler secret put OPENAI_API_KEY
 
 [vars]
 # 环境变量配置（非敏感信息）
 # 注意：API Key 等敏感信息请通过 `wrangler secret put OPENAI_API_KEY` 设置
-[vars]
 USE_AGENT_FOR_ANALYSIS = "false"
+
+# CORS 允许的源（可选，代码中已配置）
 # ALLOWED_ORIGINS = "http://localhost:5173,https://xfz-chatbot-frontend.pages.dev,https://yideng.shop"
 
 # 添加自定义域名路由
+# 取消注释以启用自定义域名
 # routes = [
 #   { pattern = "api.yideng.shop/*", zone_name = "yideng.shop" }
 # ]
+
+# 构建配置
+[build]
+command = "pnpm build"
+
+# 开发环境配置
+[dev]
+port = 8787
+local_protocol = "http"
 

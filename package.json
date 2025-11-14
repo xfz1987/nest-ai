@@ -17,7 +17,12 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "worker:dev": "wrangler dev",
+    "worker:deploy": "wrangler deploy",
+    "worker:tail": "wrangler tail",
+    "worker:secret": "wrangler secret put OPENAI_API_KEY",
+    "deploy": "pnpm build && wrangler deploy"
   },
   "dependencies": {
     "@apollo/server": "^5.1.0",
@@ -38,6 +43,8 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
+    "@as-integrations/cloudflare-workers": "^1.1.1",
+    "@cloudflare/workers-types": "^4.20251113.0",
     "@eslint/eslintrc": "latest",
     "@eslint/js": "^9.18.0",
     "@nestjs/cli": "^11.0.0",

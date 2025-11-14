@@ -57,6 +57,12 @@ importers:
         specifier: ^4.1.12
         version: 4.1.12
     devDependencies:
+      '@as-integrations/cloudflare-workers':
+        specifier: ^1.1.1
+        version: 1.1.1(@apollo/server@5.1.0(graphql@16.12.0))(graphql@16.12.0)
+      '@cloudflare/workers-types':
+        specifier: ^4.20251113.0
+        version: 4.20251113.0
       '@eslint/eslintrc':
         specifier: latest
         version: 3.3.1
@@ -131,7 +137,7 @@ importers:
         version: 8.46.4(eslint@9.39.1)(typescript@5.9.3)
       wrangler:
         specifier: ^4.48.0
-        version: 4.48.0
+        version: 4.48.0(@cloudflare/workers-types@4.20251113.0)
 
 packages:
 
@@ -338,6 +344,13 @@ packages:
 
   '@apollographql/graphql-playground-html@1.6.29':
     resolution: {integrity: sha512-xCcXpoz52rI4ksJSdOCxeOCn2DLocxwHf9dVT/Q90Pte1LX+LY+91SFtJF3KXVHH8kEin+g1KKCQPKBjZJfWNA==}
+
+  '@as-integrations/cloudflare-workers@1.1.1':
+    resolution: {integrity: sha512-v0DdBVspIw3P2qOjs7swcwl5JbrUu2Ir7IdK7F/dG2gWJUFeDVm4muYa6se8+WNdHdRXmAlXf7R4bvf/gfFcHA==}
+    engines: {node: '>=18.0'}
+    peerDependencies:
+      '@apollo/server': ^4.3.0
+      graphql: ^16.6.0
 
   '@as-integrations/express5@1.1.2':
     resolution: {integrity: sha512-BxfwtcWNf2CELDkuPQxi5Zl3WqY/dQVJYafeCBOGoFQjv5M0fjhxmAFZ9vKx/5YKKNeok4UY6PkFbHzmQrdxIA==}
@@ -608,6 +621,9 @@ packages:
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
+
+  '@cloudflare/workers-types@4.20251113.0':
+    resolution: {integrity: sha512-AMntYysoQzuc1aXLjkNLmFcuyxzCrZ/dfatnt2Lw4rf3aFtnM6RZKZ+zLhb+xjgjlrI7tzC86ay3gqYqKa2Qxg==}
 
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
@@ -6078,6 +6094,11 @@ snapshots:
     dependencies:
       xss: 1.0.15
 
+  '@as-integrations/cloudflare-workers@1.1.1(@apollo/server@5.1.0(graphql@16.12.0))(graphql@16.12.0)':
+    dependencies:
+      '@apollo/server': 5.1.0(graphql@16.12.0)
+      graphql: 16.12.0
+
   '@as-integrations/express5@1.1.2(@apollo/server@5.1.0(graphql@16.12.0))(express@5.1.0)':
     dependencies:
       '@apollo/server': 5.1.0(graphql@16.12.0)
@@ -6383,6 +6404,8 @@ snapshots:
 
   '@cloudflare/workerd-windows-64@1.20251109.0':
     optional: true
+
+  '@cloudflare/workers-types@4.20251113.0': {}
 
   '@colors/colors@1.5.0':
     optional: true
@@ -12005,7 +12028,7 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20251109.0
       '@cloudflare/workerd-windows-64': 1.20251109.0
 
-  wrangler@4.48.0:
+  wrangler@4.48.0(@cloudflare/workers-types@4.20251113.0):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.4.0
       '@cloudflare/unenv-preset': 2.7.10(unenv@2.0.0-rc.24)(workerd@1.20251109.0)
@@ -12016,6 +12039,7 @@ snapshots:
       unenv: 2.0.0-rc.24
       workerd: 1.20251109.0
     optionalDependencies:
+      '@cloudflare/workers-types': 4.20251113.0
       fsevents: 2.3.3
     transitivePeerDependencies:
       - bufferutil
