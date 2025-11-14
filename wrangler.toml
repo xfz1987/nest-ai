@@ -19,9 +19,9 @@ USE_AGENT_FOR_ANALYSIS = "false"
 
 # 添加自定义域名路由
 # 取消注释以启用自定义域名
-# routes = [
-#   { pattern = "api.yideng.shop/*", zone_name = "yideng.shop" }
-# ]
+routes = [
+  { pattern = "api.yideng.shop/*", zone_name = "yideng.shop" }
+]
 
 # 构建配置
 [build]
