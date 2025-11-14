@@ -1,0 +1,36 @@
+# Test GraphQL Mutation for Nutrition Analysis
+# Copy and paste this into GraphQL Playground at http://localhost:3000/graphql
+
+mutation TestNutritionAnalysis {
+  analyzeNutrition(input: {
+    gender: "男"
+    age: 30
+    height: 175
+    weight: 70
+  }) {
+    success
+    data
+    error
+    message
+  }
+}
+
+# Example with variables
+mutation AnalyzeNutrition($input: NutritionRequestInput!) {
+  analyzeNutrition(input: $input) {
+    success
+    data
+    error
+    message
+  }
+}
+
+# Query Variables (paste in the bottom left panel):
+# {
+#   "input": {
+#     "gender": "女",
+#     "age": 25,
+#     "height": 165,
+#     "weight": 55
+#   }
+# }
