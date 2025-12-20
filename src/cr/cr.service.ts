@@ -214,25 +214,37 @@ Generate a clear, actionable GitHub comment following your instructions.`;
     const summaryResult = await summaryAgent?.generate(summaryPrompt);
 
     // Parse summary
-    let recommendation = 'COMMENT';
     let markdownComment = summaryResult?.text || 'No summary available';
 
     try {
       const parsed = JSON.parse(summaryResult?.text || '{}');
       markdownComment = parsed.markdownComment || summaryResult?.text;
-
-      const recMap: Record<string, string> = {
-        approve: 'APPROVE',
-        request_changes: 'REQUEST_CHANGES',
-        comment: 'COMMENT',
-      };
-      recommendation = recMap[parsed.recommendation] || 'COMMENT';
     } catch {
       // Use defaults if parsing fails
     }
 
+    // Always use COMMENT event to avoid "can't request changes on your own PR" error
+    // GitHub doesn't allow REQUEST_CHANGES or APPROVE on your own PRs
+    const recommendation = 'COMMENT';
+
     // Post review to GitHub
     const url = `https://api.github.com/repos/${owner}/${repo}/pulls/${prNumber}/reviews`;
+
+    this.logger.log(`Posting review to ${url}`);
+    this.logger.log(`Review event: ${recommendation}`);
+    this.logger.log(
+      `Review body length: ${markdownComment.length} characters`,
+    );
+    this.logger.log(`First 200 chars: ${markdownComment.substring(0, 200)}`);
+
+    const reviewBody = {
+      body: markdownComment,
+      event: recommendation,
+    };
+
+    this.logger.log(
+      `Request body: ${JSON.stringify(reviewBody).substring(0, 500)}`,
+    );
 
     const response = await fetch(url, {
       method: 'POST',
@@ -241,13 +253,22 @@ Generate a clear, actionable GitHub comment following your instructions.`;
         Accept: 'application/vnd.github.v3+json',
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        body: markdownComment,
-        event: recommendation,
-      }),
+      body: JSON.stringify(reviewBody),
     });
 
     const data = (await response.json()) as any;
+
+    if (!response.ok) {
+      this.logger.error(
+        `Failed to post review: ${response.status} ${response.statusText}`,
+      );
+      this.logger.error(`GitHub API response:`, JSON.stringify(data, null, 2));
+      throw new Error(
+        `Failed to post review: ${data.message || response.statusText}`,
+      );
+    }
+
+    this.logger.log(`Review posted successfully with ID: ${data.id}`);
     return data.id;
   }
 }
