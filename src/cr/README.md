@@ -105,6 +105,9 @@ GitHub Token 需要以下权限：
 - `CR_SERVICE_URL`: Code Review 服务的 URL (例如: `https://your-domain.com`)
 - `GITHUB_TOKEN`: 已自动提供，无需手动配置
 
+### 本地映射
+ngrok http 你的nest启动端口
+
 ## 使用方式
 
 ### 方式一：GitHub Actions 自动触发 (推荐)
