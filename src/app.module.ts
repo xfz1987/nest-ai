@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
-import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import { ApolloDriver } from '@nestjs/apollo';
+import type { ApolloDriverConfig } from '@nestjs/apollo';
 import { ConfigModule } from '@nestjs/config';
 import { ChatModule } from './chat/chat.module';
 import { NutritionModule } from './nutrition/nutrition.module';
+import { CrModule } from './cr/cr.module';
 
 @Module({
   imports: [
@@ -22,6 +24,7 @@ import { NutritionModule } from './nutrition/nutrition.module';
     }),
     ChatModule,
     NutritionModule,
+    CrModule,
   ],
 })
 export class AppModule {}
