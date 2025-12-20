@@ -14,13 +14,13 @@ jobs:
 
       - name: Trigger AI Code Review
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.MY_GITHUB_TOKEN }}
           CR_SERVICE_URL: ${{ secrets.CR_SERVICE_URL }}
         run: |
           curl -X POST "$CR_SERVICE_URL/cr/review" \
             -H "Content-Type: application/json" \
-            -d '{
-              "owner": "${{ github.repository_owner }}",
-              "repo": "${{ github.event.repository.name }}",
-              "prNumber": ${{ github.event.pull_request.number }}
-            }'
+            -d "{
+              \"owner\": \"${{ github.repository_owner }}\",
+              \"repo\": \"${{ github.event.repository.name }}\",
+              \"prNumber\": ${{ github.event.pull_request.number }}
+            }"
